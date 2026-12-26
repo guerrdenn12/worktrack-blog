@@ -3,6 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Baseline CSP, enforced by the browser regardless of host. The full set of response headers
+     (incl. frame-ancestors / X-Frame-Options / HSTS, which <meta> cannot set) is in the _headers file,
+     honored by Cloudflare Pages / Netlify. 'unsafe-inline' is required: the page has inline scripts and
+     Cloudflare injects its own inline scripts at serve time. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; manifest-src 'self'; form-action 'self'; upgrade-insecure-requests" />
 <title>WorkTrack — Employee Time Tracking for Small Business</title>
 <meta name="description" content="Stop using paper sign-in sheets. WorkTrack lets employees clock in from their phone, request time off, and lets managers approve it — all from one app. One-time payment, yours forever." />
 <link rel="manifest" href="/manifest.json" />
@@ -596,7 +601,7 @@ footer {
 
   <div class="hero-actions">
     <a href="#pricing" class="btn-primary-hero">Get WorkTrack — One-Time Payment →</a>
-    <a href="https://stan.store/itforbusinesssmb/p/worktrack--employee-time-tracking-appwhitelabel" target="_blank" class="btn-ghost-hero">Try Live Demo →</a>
+    <a href="https://stan.store/itforbusinesssmb/p/worktrack--employee-time-tracking-appwhitelabel" target="_blank" rel="noopener noreferrer" class="btn-ghost-hero">Try Live Demo →</a>
   </div>
 
   <!-- Phone Mockup -->
@@ -945,7 +950,7 @@ footer {
           <li>Email notifications configured</li>
           <li>30-day onboarding support included</li>
         </ul>
-        <a href="https://stan.store/itforbusinesssmb/p/worktrack--employee-time-tracking-appwhitelabel" target="_blank" class="price-btn primary">Get WorkTrack — $497 →</a>
+        <a href="https://stan.store/itforbusinesssmb/p/worktrack--employee-time-tracking-appwhitelabel" target="_blank" rel="noopener noreferrer" class="price-btn primary">Get WorkTrack — $497 →</a>
       </div>
 
     </div>
@@ -995,7 +1000,7 @@ footer {
     <h2>Replace your clipboard<br/>this week.</h2>
     <p>WorkTrack takes 10 minutes to set up and runs forever with no monthly fees. Your employees will thank you.</p>
     <div class="cta-actions">
-      <a href="https://stan.store/itforbusinesssmb" target="_blank" class="btn-primary-hero">Get WorkTrack — Starts at $97 →</a>
+      <a href="https://stan.store/itforbusinesssmb" target="_blank" rel="noopener noreferrer" class="btn-primary-hero">Get WorkTrack — Starts at $97 →</a>
       <a href="#faq" class="btn-ghost-hero">Still have questions</a>
     </div>
     <div style="margin-top:24px;font-size:13px;color:#3d4260">
@@ -1012,7 +1017,7 @@ footer {
     <a href="#features">Features</a>
     <a href="#pricing">Pricing</a>
     <a href="#faq">FAQ</a>
-    <a href="https://stan.store/itforbusinesssmb" target="_blank">Stan Store</a>
+    <a href="https://stan.store/itforbusinesssmb" target="_blank" rel="noopener noreferrer">Stan Store</a>
     <a href="/cdn-cgi/l/email-protection#137a67757c617166607a7d7660603d607e71537c66677f7c7c783d707c7e">Contact</a>
   </div>
   <div class="footer-copy">© 2025 IT for Small Business · Dennis Guerra · Waxahachie, TX</div>
